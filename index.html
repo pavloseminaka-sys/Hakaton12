@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бізнес Імперія</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1>🏢 Бізнес Імперія</h1>
+        <p class="subtitle">Побудуй свою бізнес-імперію без JavaScript!</p>
+        <!-- Приховані радіокнопки для навігації -->
+        <input type="radio" name="screen" id="screen-start" checked>
+        <input type="radio" name="screen" id="screen-game">
+        <input type="radio" name="screen" id="screen-end-win">
+        <input type="radio" name="screen" id="screen-end-lose">
+        <!-- Приховані чекбокси для бізнесів -->
+        <input type="checkbox" id="business-cafe">
+        <input type="checkbox" id="business-shop">
+        <input type="checkbox" id="business-factory">
+        <input type="checkbox" id="business-hotel">
+        <input type="checkbox" id="business-bank">
+        <!-- Стартовий екран -->
+        <div class="screen start-screen">
+            <div class="card">
+                <h2>🎮 Ласкаво просимо!</h2>
+                <p>Твоя мета — побудувати <strong>5 бізнесів</strong> та створити власну імперію.</p>
+                <p>Обирай бізнеси мудро та досягни успіху!</p>
+                <label for="screen-game" class="btn btn-primary">Почати гру</label>
+            </div>
+        </div>
+        <!-- Ігровий екран -->
+        <div class="screen game-screen">
+            <h2>📊 Твої бізнеси</h2>
+            <p class="hint">Натисни на картку, щоб придбати бізнес</p>
+            <div class="business-grid">
+                <!-- Кафе -->
+                <div class="business-card cafe">
+                    <div class="business-icon">☕</div>
+                    <h3>Кафе</h3>
+                    <p class="price">50 000 грн</p>
+                    <p class="description">Затишне місце для кави та десертів</p>
+                    <label for="business-cafe" class="btn btn-buy">Купити</label>
+                    <div class="owned-badge">✓ Придбано</div>
+                </div>
+                <!-- Магазин -->
+                <div class="business-card shop">
+                    <div class="business-icon">🏪</div>
+                    <h3>Магазин</h3>
+                    <p class="price">100 000 грн</p>
+                    <p class="description">Роздрібна торгівля товарами</p>
+                    <label for="business-shop" class="btn btn-buy">Купити</label>
+                    <div class="owned-badge">✓ Придбано</div>
+                </div>
+                <!-- Фабрика -->
+                <div class="business-card factory">
+                    <div class="business-icon">🏭</div>
+                    <h3>Фабрика</h3>
+                    <p class="price">500 000 грн</p>
+                    <p class="description">Виробництво та переробка</p>
+                    <label for="business-factory" class="btn btn-buy">Купити</label>
+                    <div class="owned-badge">✓ Придбано</div>
+                </div>
+                <!-- Готель -->
+                <div class="business-card hotel">
+                    <div class="business-icon">🏨</div>
+                    <h3>Готель</h3>
+                    <p class="price">1 000 000 грн</p>
+                    <p class="description">Комфортне розміщення гостей</p>
+                    <label for="business-hotel" class="btn btn-buy">Купити</label>
+                    <div class="owned-badge">✓ Придбано</div>
+                </div>
+                <!-- Банк -->
+                <div class="business-card bank">
+                    <div class="business-icon">🏦</div>
+                    <h3>Банк</h3>
+                    <p class="price">5 000 000 грн</p>
+                    <p class="description">Фінансові послуги та інвестиції</p>
+                    <label for="business-bank" class="btn btn-buy">Купити</label>
+                    <div class="owned-badge">✓ Придбано</div>
+                </div>
+            </div>
+            <!-- Прогрес -->
+            <div class="progress-section">
+                <h3>📈 Прогрес імперії</h3>
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+                <p class="progress-text">Придбано: <span class="count">0</span> / 5 бізнесів</p>
+            </div>
+            <!-- Кнопка перемоги (видима тільки коли всі 5 куплені) -->
+            <div class="win-button-container">
+                <label for="screen-end-win" class="btn btn-success">🏆 Забрати нагороду!</label>
+            </div>
+            <label for="screen-start" class="btn btn-secondary">← Повернутись</label>
+        </div>
+        <!-- Екран перемоги -->
+        <div class="screen end-screen win-screen">
+            <div class="card win-card">
+                <div class="trophy">🏆</div>
+                <h2>Вітаємо!</h2>
+                <p>Ти побудував власну <strong>Бізнес Імперію!</strong></p>
+                <div class="stats">
+                    <div class="stat">
+                        <span class="stat-value">5</span>
+                        <span class="stat-label">Бізнесів</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value">6.65 млн</span>
+                        <span class="stat-label">Інвестовано</span>
+                    </div>
+                </div>
+                <label for="screen-start" class="btn btn-primary">Грати знову</label>
+            </div>
+        </div>
+    </div>
+    <footer>
+        <p>Створено без JavaScript • Лише HTML + CSS</p>
+    </footer>
+</body>
+</html>

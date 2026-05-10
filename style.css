@@ -1,0 +1,331 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    min-height: 100vh;
+    color: #ffffff;
+    line-height: 1.6;
+}
+.game-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+}
+h1 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 5px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+.subtitle {
+    text-align: center;
+    color: #a0a0a0;
+    margin-bottom: 30px;
+}
+input[type="radio"],
+input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+.screen {
+    display: none;
+    animation: fadeIn 0.4s ease;
+}
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+#screen-start:checked ~ .start-screen,
+#screen-game:checked ~ .game-screen,
+#screen-end-win:checked ~ .end-screen.win-screen {
+    display: block;
+}
+
+.card {
+    background: linear-gradient(145deg, #2d2d44 0%, #1f1f32 100%);
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.card h2 {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+}
+.card p {
+    color: #c0c0c0;
+    margin-bottom: 15px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border: none;
+    margin: 5px;
+}
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+}
+.btn-secondary {
+    background: transparent;
+    color: #a0a0a0;
+    border: 2px solid #a0a0a0;
+}
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border-color: white;
+}
+.btn-buy {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    color: white;
+    padding: 8px 20px;
+    font-size: 0.9rem;
+}
+.btn-buy:hover {
+    transform: scale(1.05);
+}
+.btn-success {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    font-size: 1.2rem;
+    padding: 15px 40px;
+}
+.game-screen h2 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+.hint {
+    text-align: center;
+    color: #888;
+    margin-bottom: 25px;
+    font-size: 0.9rem;
+}
+.business-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+.business-card {
+    background: linear-gradient(145deg, #2a2a40 0%, #1e1e30 100%);
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+.business-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+.business-icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+.business-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+.business-card .price {
+    color: #38ef7d;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+.business-card .description {
+    color: #888;
+    font-size: 0.85rem;
+    margin-bottom: 15px;
+}
+.owned-badge {
+    display: none;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-weight: 600;
+}
+#business-cafe:checked ~ .game-screen .business-card.cafe,
+#business-shop:checked ~ .game-screen .business-card.shop,
+#business-factory:checked ~ .game-screen .business-card.factory,
+#business-hotel:checked ~ .game-screen .business-card.hotel,
+#business-bank:checked ~ .game-screen .business-card.bank {
+    background: linear-gradient(145deg, #1a3a2a 0%, #0f2a1f 100%);
+    border-color: #38ef7d;
+}
+#business-cafe:checked ~ .game-screen .business-card.cafe .btn-buy,
+#business-shop:checked ~ .game-screen .business-card.shop .btn-buy,
+#business-factory:checked ~ .game-screen .business-card.factory .btn-buy,
+#business-hotel:checked ~ .game-screen .business-card.hotel .btn-buy,
+#business-bank:checked ~ .game-screen .business-card.bank .btn-buy {
+    display: none;
+}
+#business-cafe:checked ~ .game-screen .business-card.cafe .owned-badge,
+#business-shop:checked ~ .game-screen .business-card.shop .owned-badge,
+#business-factory:checked ~ .game-screen .business-card.factory .owned-badge,
+#business-hotel:checked ~ .game-screen .business-card.hotel .owned-badge,
+#business-bank:checked ~ .game-screen .business-card.bank .owned-badge {
+    display: inline-block;
+}
+.progress-section {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+.progress-section h3 {
+    margin-bottom: 15px;
+}
+.progress-bar {
+    height: 25px;
+    background: #1a1a2e;
+    border-radius: 15px;
+    overflow: hidden;
+    margin-bottom: 10px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+}
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
+    border-radius: 15px;
+    transition: width 0.5s ease;
+}
+.progress-text {
+    color: #a0a0a0;
+}
+.progress-text .count {
+    color: #38ef7d;
+    font-weight: 700;
+}
+#business-cafe:checked ~ .game-screen .progress-fill {
+    width: 20%;
+}
+#business-shop:checked ~ .game-screen .progress-fill {
+    width: 20%;
+}
+#business-factory:checked ~ .game-screen .progress-fill {
+    width: 20%;
+}
+#business-hotel:checked ~ .game-screen .progress-fill {
+    width: 20%;
+}
+#business-bank:checked ~ .game-screen .progress-fill {
+    width: 20%;
+}
+#business-cafe:checked ~ #business-shop:checked ~ .game-screen .progress-fill,
+#business-cafe:checked ~ .game-screen:has(#business-shop:checked) .progress-fill {
+    width: 40%;
+}
+#business-cafe:checked ~ .game-screen .progress-fill { width: 20%; }
+#business-cafe:checked ~ #business-shop:checked ~ .game-screen .progress-fill { width: 40%; }
+.win-button-container {
+    display: none;
+    text-align: center;
+    margin: 20px 0;
+    animation: pulse 2s infinite;
+}
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+#business-cafe:checked 
+~ #business-shop:checked 
+~ #business-factory:checked 
+~ #business-hotel:checked 
+~ #business-bank:checked 
+~ .game-screen .win-button-container {
+    display: block;
+}
+.win-card {
+    background: linear-gradient(145deg, #2a1a4a 0%, #1a0a3a 100%);
+    border: 2px solid #f093fb;
+}
+.trophy {
+    font-size: 5rem;
+    margin-bottom: 20px;
+    animation: bounce 1s infinite;
+}
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin: 30px 0;
+}
+.stat {
+    text-align: center;
+}
+.stat-value {
+    display: block;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #38ef7d;
+}
+.stat-label {
+    color: #888;
+    font-size: 0.9rem;
+}
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #555;
+    font-size: 0.85rem;
+}
+@media (max-width: 600px) {
+    h1 {
+        font-size: 1.8rem;
+    }
+    
+    .card {
+        padding: 25px;
+    }
+    
+    .business-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .stats {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
